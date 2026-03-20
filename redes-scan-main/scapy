@@ -1,0 +1,41 @@
+import scapy.all as scapy
+from threading import Timer
+import time
+import sys
+
+class RepeatTimer(Timer):
+    def run(self):
+        while not self.finished.wait(self.interval):
+            self.function(*self.args, **self.kwargs)
+
+def scan(ip):
+    print(f"[+] Scanning {ip}....")
+
+    arp_request = scapy.ARP(pdst=ip)
+    broadcast = scapy.Ether(dst="ff:ff:ff:ff:ff:ff")
+    arp_request_broadcast = broadcast/arp_request
+    answered_list = scapy.srp(arp_request_broadcast, timeout=1, verbose=False)[0]
+
+    client_list = []
+    for packet in answered_list:
+        client_dict = {"ip": packet[1].psrc, "mac": packet[1].hwsrc}
+        client_list.append(client_dict)
+    print (client_list)
+
+try:
+    subnet = "10.0.84.0/24"
+    timer = RepeatTimer(1.0, scan, [subnet])
+    timer.start()
+    print("Pressione ENTER a qualquer momento para parar o scan...")
+
+    # Espera por uma entrada do usuário na thread principal
+    input()
+
+except KeyboardInterrupt:
+    print("\n[!] Script interrompido pelo usuário (Ctrl+C).")
+finally:
+    print("\n[!] Parando o scan...")
+    timer.cancel()
+    print("[+] Timer cancelado.")
+
+    

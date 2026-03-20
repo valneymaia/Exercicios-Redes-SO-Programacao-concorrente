@@ -1,0 +1,13 @@
+# depslib dependency file v1.0
+1743594942 source:c:\users\maia\desktop\cc-concorrente\algordenacao\main.c
+	<stdio.h>
+	<stdlib.h>
+	<omp.h>
+	<time.h>
+
+1774026514 source:c:\users\w10\downloads\projeto-concorrente-main\projeto-concorrente-main\algordenacao\main.c
+	<stdio.h>
+	<stdlib.h>
+	<time.h>
+	<omp.h>
+
